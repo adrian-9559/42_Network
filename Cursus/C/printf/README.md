@@ -9,15 +9,16 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Enunciado](#-enunciado)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Testers y verificación](#-testers-y-verificación)
-8. [🎁 Bonus](#-bonus)
-9. [✅ Nota](#-nota)
-10. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Enunciado](#-enunciado)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Testers y verificación](#-testers-y-verificación)
+9. [🎁 Bonus](#-bonus)
+10. [✅ Nota](#-nota)
+11. [📚 Recursos](#-recursos)
 
 ---
 
@@ -121,6 +122,30 @@ Hex: ff | Hex mayúscula: FF | %
 - **Flags** de alineación y relleno: `-`, `0`, `.`, `#`, `+`, espacio.
 
 Estas banderas cambian por completo el parseo: el `printf` real usa un struct de flags que se rellena según el orden de parseo.
+
+## 📸 Ejecución real
+
+Demo enlazada contra `libftprintf.a` real: ejercita `%s`, `%d`, `%p`, `%x`, `%X`, `%u`, `%c`, `%%` y el caso borde `INT_MIN`.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de la demo de ft_printf contra libftprintf.a"></p>
+
+**Cómo reproducirla:**
+
+```bash
+make        # genera libftprintf.a
+cc -Wall -Wextra -Werror -I. -o demo demo.c libftprintf.a && ./demo
+```
+
+**Qué mirar en la captura:**
+
+- El puntero se imprime en hexadecimal con prefijo `0x` (`%p`), igual que el `printf` de la libc.
+- **El valor de retorno es 50**: el número exacto de caracteres impresos por la primera llamada, igual que `printf` (los testers lo comparan siempre).
+- `%x`/`%X` de 255 producen `ff`/`FF`, y `%u` imprime enteros sin signo grandes (`3000000000`) sin signo negativo.
+- `INT_MIN` (`-2147483648`) se imprime correctamente: el truco está en trabajar con `long` o con el valor absoluto en unsigned.
+
+> 💡 Si cambias el texto del formato, cambia también el retorno: es la comprobación que más puntos quita en evaluación.
+
+---
 
 ## ✅ Nota
 

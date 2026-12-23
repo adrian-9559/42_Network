@@ -9,10 +9,11 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🧪 Verificación](#-verificación)
-5. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🧪 Verificación](#-verificación)
+6. [📚 Recursos](#-recursos)
 
 ---
 
@@ -38,6 +39,37 @@ Es la antesala de `ft_atoi_base`/`ft_putnbr_base`, funciones que verás de nuevo
 | ex03 | `ft_atoi` · string → entero | [ver](./ex03/ft_atoi.c) |
 | ex04 | `ft_putnbr_base` · imprime en la base dada | [ver](./ex04/ft_putnbr_base.c) |
 | ex05 | `ft_atoi_base` · string en base dada → entero | [ver](./ex05/ft_atoi_base.c) |
+
+## 📸 Ejecución real
+
+Captura de terminal real: cada ejercicio compilado con un `main` de prueba propio y ejecutado (los ficheros `.c` de la piscina no incluyen `main`; la Moulinette inyecta el suyo al corregir).
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal ejecutando los ejercicios"></p>
+
+**Cómo reproducirla:**
+
+```bash
+# Los .c de la piscina NO traen main (lo pone la Moulinette al evaluar).
+# Patrón por ejercicio: un main de prueba que declara la función y la llama.
+# Ejemplo mínimo (sirve para cualquier ex cambiando prototipo y fichero):
+cat > main_prueba.c <<'EOF'
+#include <stdio.h>
+int ft_atoi(char *s);
+int main(void){ printf("%d\n", ft_atoi("  -42abc")); return 0; }
+EOF
+cc -Wall -Wextra -Werror -o test_ej main_prueba.c ex03/ft_atoi.c
+./test_ej
+```
+
+**Qué mirar en la captura:**
+
+- **ex03:** `ft_atoi("  -42abc") = -42`: salta espacios iniciales, acepta signo y para en el primer carácter no numérico.
+- **ex04:** `ft_putnbr_base(255, binario)` imprime `11111111`; en hexadecimal, `ff`.
+- **ex05:** `ft_atoi_base("ff", hex) = 255` — la operación inversa a la de ex04.
+
+> ⚠️ Cada ejercicio se compiló por separado: `ft_strlen` y `ft_putstr` están definidos en más de un `ex` y enlazarlos todos juntos da símbolos duplicados.
+
+---
 
 ## 🧪 Verificación
 

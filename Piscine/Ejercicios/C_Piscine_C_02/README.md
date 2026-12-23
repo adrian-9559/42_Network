@@ -9,10 +9,11 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🧪 Verificación](#-verificación)
-5. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🧪 Verificación](#-verificación)
+6. [📚 Recursos](#-recursos)
 
 ---
 
@@ -45,6 +46,39 @@ Aquí las funciones clásicas de la libc (`strcpy`, `strncpy`, `strlcpy`, `strca
 | ex09 | `ft_strcapitalize` · capitaliza palabras | [ver](./ex09/ft_strcapitalize.c) |
 | ex10 | `ft_strlcpy` · copia segura con límite (devuelve longitud) | [ver](./ex10/ft_strlcpy.c) |
 | ex11 | `ft_putstr_non_printable` · imprime no imprimibles en \xhh | [ver](./ex11/ft_putstr_non_printable.c) |
+
+## 📸 Ejecución real
+
+Captura de terminal real: cada ejercicio compilado con un `main` de prueba propio y ejecutado (los ficheros `.c` de la piscina no incluyen `main`; la Moulinette inyecta el suyo al corregir).
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal ejecutando los ejercicios"></p>
+
+**Cómo reproducirla:**
+
+```bash
+# Los .c de la piscina NO traen main (lo pone la Moulinette al evaluar).
+# Patrón por ejercicio: un main de prueba que declara la función y la llama.
+# Ejemplo mínimo (sirve para cualquier ex cambiando prototipo y fichero):
+cat > main_prueba.c <<'EOF'
+#include <stdio.h>
+char *ft_strupcase(char *s);
+int main(void){ char d[64]="hola"; printf("%s\n", ft_strupcase(d)); return 0; }
+EOF
+cc -Wall -Wextra -Werror -o test_ej main_prueba.c ex07/ft_strupcase.c
+./test_ej
+```
+
+**Qué mirar en la captura:**
+
+- **ex00/ex01:** `ft_strcpy` copia la cadena completa; `ft_strncpy` copia solo los primeros 4 caracteres (`42 M`).
+- **ex02–ex06:** cada `ft_str_is_*` devuelve `1` si la cadena cumple la propiedad y `0` si no (p. ej. `ft_str_is_alpha("ab1") = 0`).
+- **ex09:** `ft_strcapitalize("hola MUNDO 42madrid")` → `Hola Mundo 42madrid` (mayúscula tras separador, resto en minúsculas).
+- **ex10:** `ft_strlcpy` con `size=4` copia `42 ` y devuelve `9` (la longitud que *habría* copiado sin límite).
+- **ex11:** los caracteres no imprimibles se muestran como `\hh` en hexadecimal (la tabuladora aparece como `\09`).
+
+> 🔎 `ft_strlcpy` devuelve siempre la longitud de `src`: si el retorno es `>= size`, hubo truncamiento.
+
+---
 
 ## 🧪 Verificación
 

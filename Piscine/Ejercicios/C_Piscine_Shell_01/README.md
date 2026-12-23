@@ -9,10 +9,11 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🧪 Verificación](#-verificación)
-5. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🧪 Verificación](#-verificación)
+6. [📚 Recursos](#-recursos)
 
 ---
 
@@ -40,6 +41,34 @@ Incluye el mítico ejercicio de crear un archivo llamado `"\?$*'MaRViN'*$?\"`. �
 | ex04 | `MAC.sh` · direcciones MAC de la máquina | [ver](./ex04/MAC.sh) |
 | ex05 | `"\?$*'MaRViN'*$?\"` · crea un archivo con nombre literal | [ver](./ex05/) |
 | ex06 | `skip.sh` · `ls -l` saltando líneas pares | [ver](./ex06/skip.sh) |
+
+## 📸 Ejecución real
+
+Captura real ejecutando cada script con `/bin/sh` dentro de un directorio de prueba que contiene `uno.sh`, `dos.sh` y `notas.txt`.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura ejecutando los scripts de Shell 01 en un directorio de prueba"></p>
+
+**Cómo reproducirla:**
+
+```bash
+FT_USER=$USER sh ex01/print_groups.sh        # grupos del usuario, separados por comas
+mkdir -p /tmp/prueba && cd /tmp/prueba && touch uno.sh dos.sh notas.txt
+sh /ruta/al/repo/ex02/find_sh.sh               # uno, dos (sin extensión)
+sh /ruta/al/repo/ex03/count_files.sh           # cuenta rutas con find . | wc -l
+sh /ruta/al/repo/ex04/MAC.sh                   # direcciones MAC (ifconfig | grep ether)
+sh /ruta/al/repo/ex06/skip.sh                  # ls -l saltando líneas pares
+```
+
+**Qué mirar en la captura:**
+
+- **ex01** imprime los grupos de `$FT_USER` solo con comas y sin salto de línea final (`tr` + `tr -d '\n'`).
+- **ex02** lista los nombres `.sh` sin la extensión (`basename -s`).
+- **ex03** cuenta el directorio y todo su contenido: con 3 ficheros imprime `4` (incluye `.`).
+- **ex06** muestra la 1ª, 3ª, 5ª… línea de `ls -l` (en la captura se ven las entradas del directorio de prueba).
+
+> 💡 `MAC.sh` funciona también en macOS (`ifconfig` dispone de líneas `ether`); los scripts están pensados para `/bin/sh`, sin bashismos.
+
+---
 
 ## 🧪 Verificación
 

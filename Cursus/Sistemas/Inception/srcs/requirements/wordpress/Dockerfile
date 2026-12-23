@@ -12,6 +12,7 @@ RUN apk update && apk add --no-cache \
 	php82-zip \
 	php82-curl \
 	php82-phar \
+	php82-tokenizer \
 	php82-opcache \
 	mariadb-client \
 	curl \

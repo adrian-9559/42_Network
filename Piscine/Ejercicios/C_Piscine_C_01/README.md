@@ -9,10 +9,11 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🧪 Verificación](#-verificación)
-5. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🧪 Verificación](#-verificación)
+6. [📚 Recursos](#-recursos)
 
 ---
 
@@ -42,6 +43,37 @@ Es el momento en que "la caja con un valor" deja de ser suficiente: ahora el có
 | ex06 | `ft_strlen` · longitud de una cadena | [ver](./ex06/ft_strlen.c) |
 | ex07 | `ft_rev_int_tab` · invierte un array de ints | [ver](./ex07/ft_rev_int_tab.c) |
 | ex08 | `ft_sort_int_tab` · ordena ascendente | [ver](./ex08/ft_sort_int_tab.c) |
+
+## 📸 Ejecución real
+
+Captura de terminal real: cada ejercicio compilado con un `main` de prueba propio y ejecutado (los ficheros `.c` de la piscina no incluyen `main`; la Moulinette inyecta el suyo al corregir).
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal ejecutando los ejercicios"></p>
+
+**Cómo reproducirla:**
+
+```bash
+# Los .c de la piscina NO traen main (lo pone la Moulinette al evaluar).
+# Patrón por ejercicio: un main de prueba que declara la función y la llama.
+# Ejemplo mínimo (sirve para cualquier ex cambiando prototipo y fichero):
+cat > main_prueba.c <<'EOF'
+#include <stdio.h>
+void ft_swap(int *a, int *b);
+int main(void){ int a=3,b=9; ft_swap(&a,&b); printf("%d %d\n",a,b); return 0; }
+EOF
+cc -Wall -Wextra -Werror -o test_ej main_prueba.c ex02/ft_swap.c
+./test_ej
+```
+
+**Qué mirar en la captura:**
+
+- **ex01:** `ft_ultimate_ft` recibe un `int ********` y asigna 42 a través de 8 niveles de punteros.
+- **ex03/ex04:** `10 / 3 = 3` con resto `1`, tanto por punteros separados como con la versión «ultimate».
+- **ex07/ex08:** inversión y ordenación ascendente de arrays in-place.
+
+> 💡 Igual que en C 00, cada ejercicio se compila solo con su `main` de prueba para evitar símbolos duplicados entre ejercicios.
+
+---
 
 ## 🧪 Verificación
 

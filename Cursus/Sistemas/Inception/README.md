@@ -10,14 +10,15 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🏗️ Arquitectura](#️-arquitectura)
-3. [⚖️ Decisiones de diseño](#️-decisiones-de-diseño)
-4. [📦 Servicios](#-servicios)
-5. [📋 Instrucciones](#-instrucciones)
-6. [🧪 Verificación](#-verificación)
-7. [🛠️ Comandos de gestión](#️-comandos-de-gestión)
-8. [📝 Uso de IA](#-uso-de-ia)
-9. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🏗️ Arquitectura](#️-arquitectura)
+4. [⚖️ Decisiones de diseño](#️-decisiones-de-diseño)
+5. [📦 Servicios](#-servicios)
+6. [📋 Instrucciones](#-instrucciones)
+7. [🧪 Verificación](#-verificación)
+8. [🛠️ Comandos de gestión](#️-comandos-de-gestión)
+9. [📝 Uso de IA](#-uso-de-ia)
+10. [📚 Recursos](#-recursos)
 
 ---
 
@@ -84,12 +85,12 @@ El **bridge** aísla los contenedores y permite comunicación controlada vía **
 | Permisos | Los gestiona Docker | Aplican los del host |
 | Ubicación | `/var/lib/docker/volumes/` | Cualquier ruta del host |
 
-Se usan **named volumes** para la persistencia, ubicados en `/home/adriescr/data/` en el host pero gestionados por Docker.
+Se usan **named volumes** para la persistencia (`wordpress_data` y `db_data`, declarados en el `docker-compose.yml`): los gestiona Docker y sobreviven a `docker compose down` (solo se borran con `down -v` / `make fclean`).
 
 ## 📦 Servicios
 
 - 🌐 **NGINX**: reverse proxy con HTTPS (**TLSv1.2/1.3**) en el puerto **443**.
-- 📝 **WordPress**: CMS sobre **php-fpm**, accesible solo a través de NGINX.
+- 📝 **WordPress**: CMS sobre **php-fpm**, accesible solo a través de NGINX. Su imagen instala `php82-tokenizer`: sin esa extensión, `wp-cli` no puede generar `wp-config.php` («Call to undefined function `token_get_all()`») y el contenedor reinicia en bucle — fue la corrección necesaria para que la captura de arriba sirviera la web de verdad.
 - 🗄️ **MariaDB**: base de datos compatible con MySQL que almacena los datos de WordPress.
 
 ## 📋 Instrucciones
@@ -106,14 +107,40 @@ Se usan **named volumes** para la persistencia, ubicados en `/home/adriescr/data
 # Compila y arranca todos los servicios
 make
 
-# O manualmente:
-mkdir -p /home/adriescr/data/wordpress /home/adriescr/data/db
+# O manualmente (los volúmenes con nombre se crean solos):
 docker compose -f srcs/docker-compose.yml up --build -d
 ```
 
 ### Acceso
 
 Abre `https://adriescr.42.fr` en el navegador (acepta el certificado autofirmado). 🔐
+
+## 📸 Ejecución real
+
+Captura real tras `make` (construida y levantada en macOS con Docker Desktop): los tres servicios arriba, WordPress sano, y la web sirviendo el título configurado (`WP_TITLE`) por HTTPS con el certificado autofirmado.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de docker ps y respuesta HTTPS de Inception"></p>
+
+**Cómo reproducirla:**
+
+```bash
+make                    # docker compose -f srcs/docker-compose.yml up --build -d
+docker ps
+# Sin tocar /etc/hosts (en la VM de 42 adriescr.42.fr ya resuelve a 127.0.0.1):
+curl -k -s --resolve adriescr.42.fr:443:127.0.0.1 https://adriescr.42.fr/ | grep -o '<title>[^<]*</title>'
+```
+
+**Qué mirar en la captura:**
+
+- `wordpress` aparece **(healthy)**: su healthcheck hace `mysqladmin ping` contra MariaDB.
+- Solo NGINX publica puerto al host (`443`); WordPress (9000) y MariaDB (3306) quedan dentro de la red `inception`.
+- `GET /` devuelve HTTP 200 con `<title>Inception</title>` y `/wp-login.php` también 200: el stack sirve de verdad, no solo está «levantado».
+
+> 🧹 Tras la captura la pila se paró con `make fclean` (incluye `down -v`: borra también los datos). Para volver a verla basta repetir `make`.
+
+---
+
+> ⚠️ **Seguridad — credenciales en el repo:** `srcs/.env` y `secrets/*.txt` contienen contraseñas reales versionadas en git. Antes de compartir este repo públicamente: **rótalas todas**, añade `.env` y `secrets/` al `.gitignore` (poniendo una plantilla `.env.example` sin valores) y no las reutilices en ningún otro sitio. Los valores concretos no se muestran en este README ni en las capturas.
 
 ## 🧪 Verificación
 
@@ -158,3 +185,4 @@ Todo el código fue **revisado, testeado y entendido** antes de su implementaci�
 - [Documentación de MariaDB](https://mariadb.org/documentation/)
 - [Alpine Linux](https://alpinelinux.org/)
 - Subject de Inception de 42 (v5.3)
+- Documentación del proyecto: [DEV_DOC.md](./DEV_DOC.md) (desarrollo) · [USER_DOC.md](./USER_DOC.md) (usuario)

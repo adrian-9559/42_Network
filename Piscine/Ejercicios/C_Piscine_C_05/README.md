@@ -9,10 +9,11 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🧪 Verificación](#-verificación)
-5. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🧪 Verificación](#-verificación)
+6. [📚 Recursos](#-recursos)
 
 ---
 
@@ -41,6 +42,39 @@ Aquí se entrena el **pensamiento algorítmico**: traducir una fórmula matemát
 | ex05 | `ft_sqrt` · raíz entera | [ver](./ex05/ft_sqrt.c) |
 | ex06 | `ft_is_prime` · ¿primo? | [ver](./ex06/ft_is_prime.c) |
 | ex07 | `ft_find_next_prime` · siguiente primo | [ver](./ex07/ft_find_next_prime.c) |
+
+## 📸 Ejecución real
+
+Captura de terminal real: cada ejercicio compilado con un `main` de prueba propio y ejecutado (los ficheros `.c` de la piscina no incluyen `main`; la Moulinette inyecta el suyo al corregir).
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal ejecutando los ejercicios"></p>
+
+**Cómo reproducirla:**
+
+```bash
+# Los .c de la piscina NO traen main (lo pone la Moulinette al evaluar).
+# Patrón por ejercicio: un main de prueba que declara la función y la llama.
+# Ejemplo mínimo (sirve para cualquier ex cambiando prototipo y fichero):
+cat > main_prueba.c <<'EOF'
+#include <stdio.h>
+int ft_sqrt(int n);
+int main(void){ printf("%d\n", ft_sqrt(27)); return 0; }
+EOF
+cc -Wall -Wextra -Werror -o test_ej main_prueba.c ex05/ft_sqrt.c
+./test_ej
+```
+
+**Qué mirar en la captura:**
+
+- **ex00/ex01:** factorial iterativo y recursivo coinciden: `5! = 120`.
+- **ex02/ex03:** `2^10 = 1024` por ambos métodos.
+- **ex04:** `ft_fibonacci(10) = 55`.
+- **ex05:** `ft_sqrt(27) = 5` (raíz entera por defecto) y `ft_sqrt(-4) = 0` para negativos.
+- **ex06/ex07:** `29` es primo, `30` no; el siguiente primo tras 28 es 29.
+
+> 💡 `ft_is_prime` y `ft_find_next_prime` comparten la prueba de primalidad: `find_next_prime` suma 1 hasta dar con un primo.
+
+---
 
 ## 🧪 Verificación
 

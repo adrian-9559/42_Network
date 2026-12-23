@@ -9,10 +9,11 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Enunciado](#-enunciado)
-4. [🧪 Verificación](#-verificación)
-5. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Enunciado](#-enunciado)
+5. [🧪 Verificación](#-verificación)
+6. [📚 Recursos](#-recursos)
 
 ---
 
@@ -36,6 +37,36 @@ El subject de este módulo se compone de pequeños **retos** (ft_pwd, ft_ls, ft_
 📄 Enunciado en español: [es.subject.pdf](./es.subject.pdf)
 
 > ⚠️ En los ejercicios de shell **solo se puede usar `/bin/sh`** y está prohibido añadir archivos fuera de lo especificado.
+
+## 📸 Ejecución real
+
+Shell 00 no produce un único ejecutable: cada ejercicio deja un **artefacto** (fichero, tar o script). La captura lista los artefactos reales de `ex00` a `ex09` y ejecuta `ex08/clean` en un directorio de prueba con ficheros `#temp#` y `backup~` para demostrar qué borra.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura con los artefactos de Shell 00 y la prueba de ex08"></p>
+
+**Cómo reproducirla:**
+
+```bash
+for d in ex00 ex01 ex02 ex03 ex04 ex05 ex06 ex07 ex08 ex09; do echo "== $d"; ls -1 $d; done
+cat ex04/midLS
+sh ex05/git_commit.sh            # git log --format=%H -5 (solo lectura)
+tar tf ex01/testShell00.tar
+file ex09/ft_magic
+# ex08 en un directorio de prueba:
+mkdir -p /tmp/prueba && cd /tmp/prueba && touch '#temp#' 'backup~' keep.txt
+sh /ruta/al/repo/ex08/clean       # imprime los borrados y deja keep.txt
+```
+
+**Qué mirar en la captura:**
+
+- `ex04/midLS` contiene el comando exacto evaluado: `ls -tp ./ --format=comma`.
+- `ex05/git_commit.sh` imprime los últimos 5 hashes del repo (es de solo lectura, seguro de ejecutar).
+- `ex09/ft_magic` es el fichero de reglas `magic` de 42 (`file` lo reconoce como `string` de configuración).
+- **ex08** imprime las rutas que borra (`find ... -delete -print`) y respeta `keep.txt`.
+
+> ⚠️ `midLS` usa `--format=comma`, una opción de GNU `ls` (Linux): en macOS el comando falla porque el `ls` de BSD no la soporta. En el campus (Linux) funciona.
+
+---
 
 ## 🧪 Verificación
 

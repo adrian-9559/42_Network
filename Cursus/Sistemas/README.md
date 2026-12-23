@@ -27,7 +27,8 @@ Estos proyectos no solo fortalecen las bases en administración de sistemas, sin
 
 ## 📋 Ejercicios a realizar
 
-- [Born2beroot](./Born2beroot/README.md) 🚀
+- [Born2beroot](./Born2beroot/README.md) 🚀 — VM Debian con LVM cifrado, SSH/UFW/sudo y monitoring (con capturas del instalador).
+- [Inception](./Inception/README.md) 🐳 — NGINX + WordPress + MariaDB con Docker Compose (con captura real de `docker ps` y respuesta HTTPS).
 
 ---
 

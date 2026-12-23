@@ -17,11 +17,10 @@
 int	ft_rush02(char *dict, char *arr)
 {
 	t_dict	*arr_dict;
-	int		count;
 
 	arr_dict = NULL;
 	arr_dict = ft_read_document(dict, arr_dict);
-	count = ft_count_digits(arr);
+	(void)ft_count_digits(arr);
 	return (0);
 }
 

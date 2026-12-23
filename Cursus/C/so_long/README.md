@@ -10,15 +10,16 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Enunciado](#-enunciado)
-4. [🗺️ Mapa y reglas](#️-mapa-y-reglas)
-5. [🏗️ Estructura](#️-estructura)
-6. [🛠️ Compilación](#️-compilación)
-7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-8. [🧪 Verificación](#-verificación)
-9. [✅ Nota](#-nota)
-10. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Enunciado](#-enunciado)
+5. [🗺️ Mapa y reglas](#️-mapa-y-reglas)
+6. [🏗️ Estructura](#️-estructura)
+7. [🛠️ Compilación](#️-compilación)
+8. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+9. [🧪 Verificación](#-verificación)
+10. [✅ Nota](#-nota)
+11. [📚 Recursos](#-recursos)
 
 ---
 
@@ -38,7 +39,7 @@ Además de lógica de juego, aprenderás a **parsear y validar mapas**, a dibuja
 
 ## 📄 Enunciado
 
-- 🎮 El jugador (`P`) debe poder moverse con **WASD o flechas**.
+- 🎮 El jugador (`P`) se mueve con **WASD** (verificado en la versión macOS: `KEY_W/A/S/D` en `so_long.h`; las flechas no están conectadas) y sale con **ESC**.
 - 🍎 Debe recoger **todos** los coleccionables (`C`) para poder abrir la salida (`E`).
 - 📉 El número de **movimientos se muestra en la terminal**.
 - 🧱 Las paredes (`1`) bloquean el paso; el suelo (`0`) es espacio libre.
@@ -101,6 +102,32 @@ Los mapas `.ber` de ejemplo se colocan en una carpeta `maps/` (o el nombre que q
 ```
 
 → El jugador debe recoger la `C` y llegar a la `E` contando los pasos en la terminal. 🧮
+
+## 📸 Ejecución real
+
+🎮 **Captura real de la ventana del juego en macOS** (versión `so_long_mac`, `maps/ejemplo.ber`): el jugador (abajo a la izquierda), el tesoro coleccionable (arriba a la derecha), la salida con forma de arco (centro) y las paredes como troncos sobre hierba.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura real de la ventana del juego so_long en macOS"></p>
+
+**Cómo reproducirla:**
+
+```bash
+# macOS: la MiniLibX del repo está incompleta (faltan los .m); restáurala desde el .tgz incluido
+cd so_long_mac && tar xzf minilibx_opengl.tgz && cp -n minilibx_opengl_20191021/*.m lib/mlx/
+make
+./so_long ../maps/ejemplo.ber
+# Controles: WASD para moverte · ESC para salir
+```
+
+**Qué mirar en la captura:**
+
+- El mapa se valida antes de abrir la ventana (rectangular, cerrado por paredes, 1 jugador, 1 salida, ≥1 coleccionable y todo alcanzable): si falla, el programa sale con error sin abrir ventana.
+- Hay que recoger **todos** los tesoros (`C`) para que la salida (`E`) se active; el contador de movimientos se imprime en la terminal.
+- Extra no estándar: `./so_long nombre.ber -x` **genera un mapa aleatorio** (`ft_generate`) en vez de jugarlo.
+
+> ⚠️ En macOS actuales OpenGL está deprecado: verás avisos del compilador sobre funciones obsoletas, pero el juego funciona. En Linux usa `so_long_linux/` (requiere X11).
+
+---
 
 ## 🧪 Verificación
 

@@ -24,7 +24,13 @@ En resumen, la Piscina no solo prepara a los participantes para los desafíos de
 8. 💻 **[C Piscine C 05](./Ejercicios/C_Piscine_C_05/README.md)** - Algoritmos básicos y sorting.  
 9. 💻 **[C Piscine C 06](./Ejercicios/C_Piscine_C_06/README.md)** - Entrada y salida en C: archivos y streams.  
 10. 💻 **[C Piscine C 07](./Ejercicios/C_Piscine_C_07/README.md)** - Programación modular y librerías.  
-11. 💻 **[C Piscine C 08](./Ejercicios/C_Piscine_C_08/README.md)** - Proyectos finales y consolidación de conocimientos.  
+11. 💻 **[C Piscine C 08](./Ejercicios/C_Piscine_C_08/README.md)** - Cabeceras y macros: consolidación de conocimientos.  
+12. 🎮 **[C Piscine Rush 00](./Ejercicios/C_Piscine_Rush_00/README.md)** - Rectángulos ASCII en equipo (rush00–rush04).  
+13. 🏙️ **[C Piscine Rush 01](./Ejercicios/C_Piscine_Rush_01/README.md)** - Skyline: backtracking para el puzzle de rascacielos.  
+14. 🔤 **[C Piscine Rush 02](./Ejercicios/C_Piscine_Rush_02/README.md)** - Números a texto con diccionario (estado actual documentado en su README).  
+15. 🐚 **[C Piscine BSQ](./Ejercicios/BSQ/README.md)** - El reto final: el cuadrado más grande en un mapa con obstáculos.  
 
-🌟 ¡Completa cada ejercicio y desbloquea tu potencial como programador! 💪 
+🌟 ¡Completa cada ejercicio y desbloquea tu potencial como programador! 💪
+
+> 📸 Cada módulo incluye una sección **«Ejecución real»** en su README con la captura de sus ejercicios compilados y ejecutados. 
 

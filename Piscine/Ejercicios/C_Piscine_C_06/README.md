@@ -9,10 +9,11 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🧪 Verificación](#-verificación)
-5. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🧪 Verificación](#-verificación)
+6. [📚 Recursos](#-recursos)
 
 ---
 
@@ -36,6 +37,30 @@ Ya no hay pruebas con una sola llamada: ahora tienes **`./prog arg1 arg2 …`** 
 | ex01 | `ft_print_params` · imprime los argumentos, uno por línea | [ver](./ex01/ft_print_params.c) |
 | ex02 | `ft_rev_params` · argumentos en orden inverso | [ver](./ex02/ft_rev_params.c) |
 | ex03 | `ft_sort_params` · argumentos ordenados alfabéticamente | [ver](./ex03/ft_sort_params.c) |
+
+## 📸 Ejecución real
+
+En este módulo cada ejercicio **sí trae su propio `main(int argc, char **argv)`**, así que cada uno se compila como programa independiente y se ejecuta con los mismos argumentos (`hola 42 mundo`).
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal con los cuatro ejercicios de C 06"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cc -Wall -Wextra -Werror -o prog ex01/ft_print_params.c && ./prog hola 42 mundo
+cc -Wall -Wextra -Werror -o prog ex02/ft_rev_params.c && ./prog hola 42 mundo
+cc -Wall -Wextra -Werror -o prog ex03/ft_sort_params.c && ./prog hola 42 mundo
+```
+
+**Qué mirar en la captura:**
+
+- **ex00:** imprime `argv[0]` sin la ruta (aquí, la ruta temporal completa del binario de captura).
+- **ex01:** imprime `argv[1..]` en orden; **ex02:** en orden inverso; **ex03:** ordenados alfabéticamente (burbuja de punteros con `ft_strcmp`).
+- Los tres ultimos ejercicios terminan cada línea con `\n` usando solo `write`.
+
+> 🎯 ex00 es el único que no usa argumentos: muestra de dónde viene el programa en tiempo de ejecución.
+
+---
 
 ## 🧪 Verificación
 

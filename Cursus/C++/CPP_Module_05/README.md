@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -79,6 +80,31 @@ cd ../ex03 && make && ./Intern
 ./Intern
 # Intern creates "ShrubberyCreationForm" → forms/_shrubbery
 ```
+
+## 📸 Ejecución real
+
+La oficina completa: burócratas fuera de rango que lanzan excepciones, formularios que se firman/ejecutan según el grado, y la factoría `Intern`.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal con los ejercicios del módulo"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00 && make && ./Bureaucrat
+cd ../ex02 && make && ./newForms   # crea <target>_shrubbery en el directorio
+cd ../ex03 && make && ./Intern
+```
+
+**Qué mirar en la captura:**
+
+- **ex00:** crear un burócrata de grado 151 captura `GradeTooLowException` (y el de grado 0, `GradeTooHighException`).
+- Firmar o ejecutar con grado insuficiente lanza la excepción correspondiente y deja el formulario sin firmar.
+- **ex02:** `ShrubberyCreationForm` escribe el árbol ASCII en un fichero `*_shrubbery`; `RobotomyRequestForm` acierta ~50 % de las veces.
+- **ex03:** `Intern::makeForm` fabrica el formulario pedido por nombre y avisa si no existe ninguno así.
+
+> 🏢 Regla de la casa: en 42 el grado **1 es el más alto** y el 150 el más bajo (como los jefes de oficina).
+
+---
 
 ## 🧪 Verificación
 

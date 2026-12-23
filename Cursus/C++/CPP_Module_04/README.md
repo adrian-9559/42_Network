@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -68,6 +69,30 @@ cd ../ex02 && make && ./Abstract
 ./Brain               # copia un Dog y verifica que el Brain es independiente
 ./Abstract            # no puede crear un Animal pero sí Cat/Dog
 ```
+
+## 📸 Ejecución real
+
+Polimorfismo en acción: el mismo puntero `Animal*` llama al `makeSound()` correcto según el objeto real, y la copia profunda protege al Brain privado de cada mascota.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal con los ejercicios del módulo"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00 && make && ./Polymorphism
+cd ../ex01 && make && ./Brain
+cd ../ex02 && make && ./Abstract
+```
+
+**Qué mirar en la captura:**
+
+- **ex00:** un `Animal*` que apunta a un `Dog` ladra/`Woof` y uno a un `Cat` maúlla: el despacho es dinámico gracias a `virtual`.
+- **ex01:** copiar un `Dog` clona su `Brain` (100 ideas): modificar el original no toca la copia — copia profunda, no superficial.
+- **ex02:** `Animal` es abstracta (`makeSound() = 0`): compila para `Cat`/`Dog` pero **no** se puede instanciar un `Animal` directamente.
+
+> 🐛 Si olvidas `virtual` en `~Animal()`, el destructor derivado no se llama y pierdes memoria: es el fallo clásico de este módulo.
+
+---
 
 ## 🧪 Verificación
 

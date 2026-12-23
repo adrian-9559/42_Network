@@ -9,10 +9,11 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🧪 Verificación](#-verificación)
-5. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🧪 Verificación](#-verificación)
+6. [📚 Recursos](#-recursos)
 
 ---
 
@@ -38,6 +39,37 @@ La estrella aquí es `ft_strlcat`, la función **más traicionera** de todo C…
 | ex03 | `ft_strncat` · concatena hasta n | [ver](./ex03/ft_strncat.c) |
 | ex04 | `ft_strstr` · busca subcadena | [ver](./ex04/ft_strstr.c) |
 | ex05 | `ft_strlcat` · concatena con límite seguro | [ver](./ex05/ft_strlcat.c) |
+
+## 📸 Ejecución real
+
+Captura de terminal real: cada ejercicio compilado con un `main` de prueba propio y ejecutado (los ficheros `.c` de la piscina no incluyen `main`; la Moulinette inyecta el suyo al corregir).
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal ejecutando los ejercicios"></p>
+
+**Cómo reproducirla:**
+
+```bash
+# Los .c de la piscina NO traen main (lo pone la Moulinette al evaluar).
+# Patrón por ejercicio: un main de prueba que declara la función y la llama.
+# Ejemplo mínimo (sirve para cualquier ex cambiando prototipo y fichero):
+cat > main_prueba.c <<'EOF'
+#include <stdio.h>
+char *ft_strstr(char *s, char *to_find);
+int main(void){ printf("%s\n", ft_strstr("hola 42 Madrid","42")); return 0; }
+EOF
+cc -Wall -Wextra -Werror -o test_ej main_prueba.c ex04/ft_strstr.c
+./test_ej
+```
+
+**Qué mirar en la captura:**
+
+- **ex00/ex01:** `ft_strcmp("abc","abd") = -1` (diferencia entre bytes); `ft_strncmp(...,3) = 0` porque solo compara 3 caracteres.
+- **ex04:** `ft_strstr("hola 42 Madrid", "42")` devuelve el puntero a la subcadena: `42 Madrid`.
+- **ex05:** `ft_strlcat` concatena respetando el tamaño total (10) y devuelve la longitud intentada.
+
+> 💡 Un `ft_strstr` que devuelve `NULL` significa «subcadena no encontrada» (aquí sí se encuentra).
+
+---
 
 ## 🧪 Verificación
 

@@ -9,14 +9,15 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Enunciado](#-enunciado)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Testers y verificación](#-testers-y-verificación)
-8. [✅ Nota](#-nota)
-9. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Enunciado](#-enunciado)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Testers y verificación](#-testers-y-verificación)
+9. [✅ Nota](#-nota)
+10. [📚 Recursos](#-recursos)
 
 ---
 
@@ -53,18 +54,23 @@ Tu shell debe gestionar:
 
 ```
 minishell/
-├── Makefile                # all, clean, fclean, re (entrega obligatorio)
-├── minishell.h             # Cabecera principal
-├── src/
-│   ├── main.c              # Bucle principal: leer → parsear → ejecutar
-│   ├── read.c              # Lectura de la línea con readline()
-│   ├── parse.c             # Tokenización y construcción de comandos
-│   ├── exec.c              # Ejecución: fork, pipes, redirecciones
-│   ├── env.c               # Gestión de variables de entorno
-│   ├── builtins.c          # Implementación de los builtins
-│   └── ...                 # Señales, expander, utils…
-└── tests/                  # 🧪 Pruebas manuales del autor
+├── Makefile                # all y bonus (minishell / minishell_bonus), clean, fclean, re
+├── libs/
+│   └── libft/              # Libft propia reutilizada (incluye get_next_line)
+└── src/
+    ├── mandatory/          # Versión obligatoria: main.c + ft_minishell.c
+    │   ├── includes/       # minishell.h + macros / tipos / prototipos
+    │   ├── assets/welcome.txt
+    │   └── utils/          # builtins, env, error, execution, expansion,
+    │                       # heredoc, input, prompt, redirections, signals,
+    │                       # search_file (búsqueda en $PATH), debug
+    └── bonus/              # Misma estructura + wildcards y subshells
+        ├── includes/
+        ├── assets/welcome_bonus.txt
+        └── utils/          # … más wildcards/ y ft_execute_subshell_bonus.c
 ```
+
+> 📁 La organización real es un `utils/` por subsistema espejado entre `mandatory/` y `bonus/`: el bonus no es «otro proyecto», sino la misma shell con utilidades extra (wildcards `*`, subshells `(...)`, operadores `&&`/`||`).
 
 ## 🛠️ Compilación
 
@@ -116,6 +122,29 @@ $ exit
 - **`$?`** justo después de un error y de `Ctrl-C`.
 - Redirecciones con permisos **sudo** / archivos inexistentes.
 - pipes con `stdin/stdout` intercambiados (ej: `cat | cat | ls`).
+
+## 📸 Ejecución real
+
+Sesión real introducida por `stdin` (en modo tubería la shell no imprime banner ni prompt, que solo aparecen en terminal interactiva): `echo`, `pwd`, `export` + expansión `$VAR`, comillas dobles con `$USER` y un pipe con `tr`.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de una sesión real de minishell por stdin"></p>
+
+**Cómo reproducirla:**
+
+```bash
+make                                    # requiere readline (macOS: brew install readline)
+printf 'echo hola mundo\npwd\nexport TEST_VAR=42\necho $TEST_VAR\nexit\n' | ./minishell
+```
+
+**Qué mirar en la captura:**
+
+- `export TEST_VAR=42` + `echo $TEST_VAR` imprimen `42`: las variables viven en el entorno **de la shell** (sin fork).
+- `echo "auto $USER test"` expande la variable dentro de comillas dobles (`auto adrian_9559 test` en esta máquina).
+- El pipe `echo hola mundo | tr a-z A-Z` imprime `HOLA MUNDO`: hay fork por comando externo y el pipe conecta sus descriptores.
+
+> ⌨️ En terminal interactiva (`./minishell` a mano) sí verás el banner ASCII de `welcome.txt` y el prompt `directorio> `. Ctrl-C, Ctrl-D y `<<` heredoc se comportan como en bash.
+
+---
 
 ## ✅ Nota
 

@@ -59,5 +59,5 @@ int	main(int argc, char **argv)
 			ft_putchar('\n');
 		i++;
 	}
-	return (1);
+	return (0);
 }

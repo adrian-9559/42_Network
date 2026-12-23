@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -80,6 +81,30 @@ cd ../ex02 && make && ./PmergeMe 3 5 9 7 4
 # Time (vector): 123 us
 # Time (deque): 145 us
 ```
+
+## 📸 Ejecución real
+
+Los tres programas «de rendimiento» de la STL: mapa ordenado para Bitcoin, pila para RPN y Ford-Johnson comparando `vector` frente a `deque`.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal con los ejercicios del módulo"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00 && make && ./btc /tmp/btc_input.txt   # entrada: date | value (ver data.csv del ex00)
+cd ../ex01 && make && ./RPN "8 9 * 9 -"
+cd ../ex02 && make && ./PmergeMe 3 5 9 7 4
+```
+
+**Qué mirar en la captura:**
+
+- **btc:** `2011-01-03 => 3 = 0.9` usa la cotización más reciente ≤ fecha (`lower_bound` retrocediendo en el `std::map`); una fecha imposible imprime `Error: bad input => …` y un valor > 1000, `Error: too large a number.`
+- **RPN:** `8 9 * 9 -` se evalúa con la pila: `72 - 9 = 63`.
+- **PmergeMe:** imprime `Before`/`After` y el tiempo de cada contenedor en microsegundos (varía entre ejecuciones y máquinas).
+
+> ⚡ Con 5 elementos los tiempos son ruido de medida: el ejercicio cobra sentido con 3000 números (`jot`/generador → `xargs ./PmergeMe`).
+
+---
 
 ## 🧪 Verificación
 

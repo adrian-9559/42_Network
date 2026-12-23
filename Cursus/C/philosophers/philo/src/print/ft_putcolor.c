@@ -29,7 +29,7 @@
  */
 long	ft_putcolor(int fd, int color)
 {
-	const char	*s;
+	const char	*s = RESET;
 	long		len;
 
 	if (color == 1)

@@ -10,16 +10,17 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Requisitos del enunciado](#-requisitos-del-enunciado)
-4. [⚙️ Guía paso a paso](#️-guía-paso-a-paso)
+2. [📸 Capturas del proceso](#-capturas-del-proceso-de-instalación)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Requisitos del enunciado](#-requisitos-del-enunciado)
+5. [⚙️ Guía paso a paso](#️-guía-paso-a-paso)
    - [1. Descargar la ISO](#1-descargar-la-iso)
    - [2. Creación de la máquina virtual](#2-creación-de-la-máquina-virtual)
    - [3. Instalación del sistema operativo](#3-instalación-del-sistema-operativo)
-5. [🧪 Verificación y preguntas de corrección](#-verificación-y-preguntas-de-corrección)
-6. [🛠️ Herramientas recomendadas](#️-herramientas-recomendadas)
-7. [✅ Nota](#-nota)
-8. [📚 Recursos](#-recursos)
+6. [🧪 Verificación y preguntas de corrección](#-verificación-y-preguntas-de-corrección)
+7. [🛠️ Herramientas recomendadas](#️-herramientas-recomendadas)
+8. [✅ Nota](#-nota)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -149,6 +150,26 @@ Selecciona la **versión estable** y arquitectura adecuada (`amd64`/`x86_64`).
     <div>
         <img src="./imagenes/18.png">
     </div>
+
+---
+
+## 📸 Capturas del proceso de instalación
+
+Born2beroot no se ejecuta desde este repo: la máquina virtual (Debian con LVM cifrado) vive en VirtualBox/UTM en la máquina del autor y aquí solo queda su documentación. Lo que sí conserva el repo son las **capturas reales del instalador** tomadas durante la instalación, guardadas en [`imagenes/`](./imagenes/):
+
+<p align="center"><img src="./imagenes/18.png" alt="Particionado durante la instalación de Debian" width="640"></p>
+
+<p align="center"><img src="./imagenes/30.png" alt="Instalación de GRUB" width="640"></p>
+
+<p align="center"><img src="./imagenes/32.png" alt="Fin de la instalación de Debian" width="640"></p>
+
+**Qué deberias ver / comprobar al rehacerlo:**
+
+- El paso de particionado deja **una única partición para `/home`** dentro del LVM cifrado (el resto queda sin asignar para `/` y swap, como pide el subject).
+- GRUB se instala en el disco primario y la instalación termina en «Installation complete» lista para reiniciar y pedir la contraseña de cifrado en cada arranque.
+- Tras el primer arranque: `ssh -p 4242 tuLogin@IP` (nunca como root), `sudo ufw status` con el 4242 abierto y `monitoring.sh` en el cron de cada 10 minutos.
+
+> ⚠️ **Pendiente en el repo:** falta `signature.txt` (el hash SHA256 del disco virtual `.vdi` con el que la intra verifica que entregas la misma VM). Genéralo con `sha256sum <tu-disco>.vdi > signature.txt` en la raíz de este proyecto y súbelo. Del mismo modo, `monitoring.sh` vive dentro de la VM (`/usr/local/bin/monitoring.sh` + `crontab`), no en el repo: su contenido completo está descrito paso a paso más abajo en la guía.
 
 ---
 

@@ -9,15 +9,16 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Enunciado](#-enunciado)
-4. [🧠 Conceptos clave](#-conceptos-clave)
-5. [🏗️ Estructura](#️-estructura)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Testers y verificación](#-testers-y-verificación)
-8. [🎁 Bonus](#-bonus)
-9. [✅ Nota](#-nota)
-10. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Enunciado](#-enunciado)
+5. [🧠 Conceptos clave](#-conceptos-clave)
+6. [🏗️ Estructura](#️-estructura)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Testers y verificación](#-testers-y-verificación)
+9. [🎁 Bonus](#-bonus)
+10. [✅ Nota](#-nota)
+11. [📚 Recursos](#-recursos)
 
 ---
 
@@ -121,6 +122,29 @@ make BUFFER_SIZE=9999
 ## 🎁 Bonus
 
 - Gestión de **múltiples file descriptors**: la función debe recordar la lectura de cada fd **por separado** (arriba/abajo/intermedio) y devolver la línea correcta sin mezclas.
+
+## 📸 Ejecución real
+
+Demo que abre un fichero de 3 líneas y las lee una a una con `get_next_line` compilado con `BUFFER_SIZE=42` (no divisor de la longitud de las líneas, para forzar lecturas parciales).
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de get_next_line leyendo un fichero con BUFFER_SIZE=42"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cc -Wall -Wextra -Werror -DBUFFER_SIZE=42 -I. -o demo demo.c get_next_line.c get_next_line_utils.c
+./demo            # lee /tmp/texto_gnl.txt línea a línea
+```
+
+**Qué mirar en la captura:**
+
+- Cada llamada devuelve **una** línea incluyendo su `\n`, aunque el buffer de 42 bytes parta las líneas en varias lecturas de `read()`.
+- El resto no leído entre llamadas sobrevive en la variable estática (`stash`) de la implementación.
+- Al llegar a EOF devuelve `NULL` y el bucle termina sin perder la última línea.
+
+> 🧪 Prueba también con `-DBUFFER_SIZE=1`: el resultado debe ser idéntico (la lentitud con buffers diminutos es normal y está avisada en la doc de gnlTester).
+
+---
 
 ## ✅ Nota
 

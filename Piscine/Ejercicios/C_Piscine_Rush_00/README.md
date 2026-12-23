@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Enunciado](#-enunciado)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso](#-uso)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Enunciado](#-enunciado)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso](#-uso)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -71,6 +72,29 @@ cc -Wall -Wextra -Werror -o rush00 *.c
 ./rush01 1 1
 # /
 ```
+
+## 📸 Ejecución real
+
+Captura completa: arriba, los cinco modelos (`rush00`–`rush04`) compilados cada uno con el `main` de `ex00` (`rush(3, 5)`); abajo, los programas independientes de `ex01`–`ex04` con su `main` fijo de 5×5.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura con los cinco rush de ex00 y de ex01 a ex04"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00 && cc -Wall -Wextra -Werror -o main main.c rush00.c ft_putchar.c && ./main   # y repetir con rush01.c … rush04.c
+cd ../ex01 && cc -Wall -Wextra -Werror -o rush ft_putchar.c main.c rush01.c && ./rush   # igual para ex02–ex04
+```
+
+**Qué mirar en la captura:**
+
+- **rush00** usa `o`, `-` y `|`; **rush01** usa `/ \ *`; **rush02–04** comparten `B` y espacio, diferenciándose solo en las **4 esquinas** (fíjate en la fila superior/inferior de cada dibujo).
+- En `ex00` el `main` llama a `rush(3, 5)`: cada rectángulo sale de **3 columnas × 5 filas**.
+- Los programas de `ex01`–`ex04` tienen el tamaño fijo en su `main` (5×5), por eso se muestran más anchos.
+
+> ⚠️ En `ex00` no se pueden compilar los cinco `rushXX.c` a la vez: todos definen `rush()` y enlazan duplicados. Se compila uno por programa, como hace la Moulinette.
+
+---
 
 ## 🧪 Verificación
 

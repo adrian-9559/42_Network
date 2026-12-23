@@ -9,15 +9,16 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Enunciado](#-enunciado)
-4. [🎮 Operaciones disponibles](#-operaciones-disponibles)
-5. [🏗️ Estructura](#️-estructura)
-6. [🛠️ Compilación](#️-compilación)
-7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-8. [🧪 Testers y verificación](#-testers-y-verificación)
-9. [✅ Nota](#-nota)
-10. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Enunciado](#-enunciado)
+5. [🎮 Operaciones disponibles](#-operaciones-disponibles)
+6. [🏗️ Estructura](#️-estructura)
+7. [🛠️ Compilación](#️-compilación)
+8. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+9. [🧪 Testers y verificación](#-testers-y-verificación)
+10. [✅ Nota](#-nota)
+11. [📚 Recursos](#-recursos)
 
 ---
 
@@ -127,6 +128,30 @@ done   # objetivo: promedio ≤ 5500 en 500 elementos
 🛠️ Extras que uso a menudo:
 - **Valgrand**: `valgrind ./push_swap 5 1 4 2 3` → sin leaks.
 - **Edge cases**: `./push_swap ""`, `./push_swap 1 2 2` (error), `./push_swap 2147483648` (fuera de rango), argumentos con espacios.
+
+## 📸 Ejecución real
+
+Primero ordena un caso pequeño mostrando la lista de operaciones; después cuenta cuántas operaciones necesita para el caso `4 67 3 87 23` con `wc -l`.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de push_swap ordenando y contando operaciones"></p>
+
+**Cómo reproducirla:**
+
+```bash
+make
+./push_swap 3 2 1 0
+./push_swap 4 67 3 87 23 | wc -l
+```
+
+**Qué mirar en la captura:**
+
+- `3 2 1 0` se ordena en 7 operaciones (`ra ra ra pb sa rra pa`).
+- `4 67 3 87 23` (5 elementos) se resuelve en **9 movimientos** (objetivo ≤ 12 para n=5).
+- El programa solo imprime nombres de operación (`sa`, `pb`, `ra`…), uno por línea: así lo consume el checker.
+
+> 🧪 Para medir 100/500 elementos usa el bucle con `jot -r` de la sección siguiente y verifica con `./checker` (bonus) o `checker_Mac`.
+
+---
 
 ## ✅ Nota
 

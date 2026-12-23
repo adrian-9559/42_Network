@@ -11,14 +11,15 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Enunciado](#-enunciado)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Testers y verificación](#-testers-y-verificación)
-8. [✅ Nota](#-nota)
-9. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Enunciado](#-enunciado)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Testers y verificación](#-testers-y-verificación)
+9. [✅ Nota](#-nota)
+10. [📚 Recursos](#-recursos)
 
 ---
 
@@ -120,6 +121,30 @@ int main(void)
 | **valgrind** | parte del sistema | `valgrind ./programa` (comprueba leaks) |
 
 💡 Consejo: pasa `libftTester` + `libft-unit-test` **antes** de cada evaluación y revisa con `valgrind` que no haya leaks.
+
+## 📸 Ejecución real
+
+Demo mínima compilada contra la librería real (`make bonus` + `cc demo.c libft.a`): concatena, mide, convierte, divide, recorta y ejercita las listas enlazadas del bonus.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de la demo de Libft compilada contra libft.a"></p>
+
+**Cómo reproducirla:**
+
+```bash
+make && make bonus        # libft.a con la parte obligatoria + bonus
+cc -Wall -Wextra -Werror -I. -o demo demo.c libft.a && ./demo
+```
+
+**Qué mirar en la captura:**
+
+- `ft_strjoin("Hola, ", "mundo!")` → `Hola, mundo!` sin tocar `malloc` a mano en el `main`.
+- `ft_atoi("  -42") = -42` (salta espacios y signo) y `ft_strlen("42 Madrid") = 9`.
+- `ft_split("uno,dos,tres", ',')` devuelve `uno | dos | tres`.
+- **Bonus:** la lista de 3 nodos reporta `size=3` y `last=3` (se libera con `ft_lstclear`).
+
+> ⚠️ `make bonus` necesita `libft.a` ya creada: el Makefile archiva también los objetos obligatorios, así que hay que ejecutar `make` antes que `make bonus` en un árbol limpio (o, desde la corrección aplicada al repo, `bonus` ya depende de `$(NAME)`).
+
+---
 
 ## ✅ Nota
 

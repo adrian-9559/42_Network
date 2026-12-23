@@ -9,15 +9,16 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Enunciado](#-enunciado)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Testers y verificación](#-testers-y-verificación)
-8. [🎁 Bonus](#-bonus)
-9. [✅ Nota](#-nota)
-10. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Enunciado](#-enunciado)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Testers y verificación](#-testers-y-verificación)
+9. [🎁 Bonus](#-bonus)
+10. [✅ Nota](#-nota)
+11. [📚 Recursos](#-recursos)
 
 ---
 
@@ -113,6 +114,29 @@ make fclean   # Limpia objetos y ejecutable
 - **Heredoc**: `./pipex here_doc LIMITADOR cmd1 cmd2 outfile` equivale a `<< LIMITADOR | cmd1 | cmd2 >> outfile` (con `outfile` en modo append).
 - **Múltiples pipes**: soporte para N comandos:
   `./pipex infile cmd1 cmd2 ... cmdn outfile`.
+
+## 📸 Ejecución real
+
+Ejecución equivalente a `< in.txt grep mundo | wc -l > out.txt`: el contenido viaja de proceso en proceso por el pipe, sin ficheros intermedios.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de pipex ejecutando grep y wc"></p>
+
+**Cómo reproducirla:**
+
+```bash
+make
+printf 'hola mundo\nfoo bar\nadios mundo\n' > in.txt
+./pipex in.txt "grep mundo" "wc -l" out.txt && cat out.txt
+```
+
+**Qué mirar en la captura:**
+
+- `grep mundo` deja pasar 2 líneas; `wc -l` escribe `2` en `out.txt`.
+- La salida de `cmd1` nunca toca disco: entra en `cmd2` por el descriptor del pipe (`dup2` + `execve` con búsqueda en `$PATH`).
+
+> 💡 Comprueba los casos de error en esta misma estructura: fichero de entrada inexistente (aún así crea `outfile`), comando inexistente y rutas absolutas (`/usr/bin/grep`).
+
+---
 
 ## ✅ Nota
 

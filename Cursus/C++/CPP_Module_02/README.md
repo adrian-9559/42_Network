@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -87,6 +88,30 @@ $ ./a.out
 10.1016
 10.1016
 ```
+
+## 📸 Ejecución real
+
+Los tres `ex` producen el mismo binario (`a.out`) pero con la clase `Fixed` cada vez más completa: esqueleto canónico, conversiones, y operadores.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal con los ejercicios del módulo"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00 && make && ./a.out
+cd ../ex01 && make && ./a.out
+cd ../ex02 && make && ./a.out
+```
+
+**Qué mirar en la captura:**
+
+- **ex00:** solo se ven las trazas de la Forma Canónica Ortodoxa (constructor por defecto, copia, asignación, destructor) y `getRawBits() = 0`.
+- **ex01:** aparecen las conversiones: `0`, `0.00390625` (el `1` en coma fija con 8 bits fraccionarios), `10.1016` y `10`.
+- **ex02:** suma/resta/multiplica/divide, compara, incrementa y usa `min`/`max` sobre referencias — el `<<` imprime el `float` equivalente.
+
+> 🔢 `0.00390625` es exactamente `1/256`: la unidad mínima en coma fija Q24.8.
+
+---
 
 ## 🧪 Verificación
 

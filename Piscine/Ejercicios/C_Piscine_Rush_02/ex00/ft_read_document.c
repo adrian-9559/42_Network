@@ -125,6 +125,8 @@ int	read_file(int fd, char *buffer)
 	bytes_read = read(fd, buffer, BUFFER_SIZE);
 	if (bytes_read == -1)
 		handle_error("Dict Error: Error 4 - Read Error\n", fd, NULL);
+	else
+		buffer[bytes_read] = '\0';
 	return (bytes_read);
 }
 

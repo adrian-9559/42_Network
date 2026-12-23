@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -82,6 +83,28 @@ cd ../ex01 && make
 > 1              # muestra el contacto completo
 > EXIT
 ```
+
+## 📸 Ejecución real
+
+Cada ejercicio compilado con su `Makefile` (`c++ -Wall -Wextra -Werror -std=c++98`) y ejecutado: el megáfono sin argumentos, con texto, y el PhoneBook con una sesión `ADD → SEARCH → EXIT` alimentada por stdin.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal con los ejercicios del módulo"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00 && make && ./megaphone "hola" "mundo 42"
+cd ../ex01 && make && ./phone_book   # escribe: ADD, datos…, SEARCH, 1, EXIT
+```
+
+**Qué mirar en la captura:**
+
+- **ex00 sin argumentos** imprime `* LOUD AND UNBEARABLE FEEDBACK NOISE *`; con argumentos los convierte a mayúsculas **concatenados** (`HOLAMUNDO 42`), tal como pide el enunciado.
+- **ex01:** `ADD` guarda el contacto (el teléfono debe ser numérico o repite la pregunta), `SEARCH` lista la tabla con columnas de ancho 10 alineadas a la derecha y el índice `1` muestra la ficha completa.
+
+> 💡 El PhoneBook usa índices 1-based en la tabla: busca con el número que ves en la columna `index`.
+
+---
 
 ## 🧪 Verificación
 

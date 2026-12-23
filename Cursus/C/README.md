@@ -32,6 +32,14 @@ Estos proyectos no solo fortalecen las bases de la programación en C, sino que 
     - [🐚 Minishell](./minishell/README.md)
     - [🧠 Philosophers](./philosophers/README.md)
 
+## 🖥️ Sistemas y redes (fuera del anillo de C)
+
+- [🛡️ Born2beroot](../Sistemas/Born2beroot/README.md): tu primer servidor virtualizado (Debian + LVM cifrado).
+- [🐳 Inception](../Sistemas/Inception/README.md): infraestructura Docker (NGINX + WordPress + MariaDB).
+- [🌐 NetPractice](../Redes/NetPractice/README.md): 10 niveles de configuración de redes en el simulador web.
+
+> 📸 Todos los proyectos de este árbol incluyen una sección **«Ejecución real»** en su README con captura de terminal (o ventana, en so_long) obtenida ejecutando el programa.
+
 ## 🛠️ Herramientas opcionales a instalar
 
 ### 🧹 Norminette

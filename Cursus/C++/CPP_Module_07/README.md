@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -76,6 +77,30 @@ cd ../ex02 && make && ./Array
 # src[0..4] → copia → dst.size() = 5
 # dst[6] → std::out_of_range (excepción capturada)
 ```
+
+## 📸 Ejecución real
+
+Templates de función y de clase: lo genérico funciona igual para `int`, `char*` o `std::string` sin reescribir nada.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal con los ejercicios del módulo"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00 && make && ./whatever
+cd ../ex01 && make && ./Iter
+cd ../ex02 && make && ./Array
+```
+
+**Qué mirar en la captura:**
+
+- **ex00:** `swap`, `min` y `max` genéricos (en la captura se evita la colisión con `std::min/max` llamando con `::`).
+- **ex01:** `iter` aplica la función a cada elemento del array (p. ej. sumar 1 a cada `int`).
+- **ex02:** `Array` copia en profundidad (modificar el original no toca la copia) y al acceder al índice 6 lanza `std::out_of_range`, que el `main` captura e imprime.
+
+> 🧱 Un template en un `.cpp` compilaría a 0: por eso todo vive en los `.hpp` (la instanciación ocurre en el punto de uso).
+
+---
 
 ## 🧪 Verificación
 

@@ -9,14 +9,15 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Enunciado](#-enunciado)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Testers y verificación](#-testers-y-verificación)
-8. [✅ Nota](#-nota)
-9. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Enunciado](#-enunciado)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Testers y verificación](#-testers-y-verificación)
+9. [✅ Nota](#-nota)
+10. [📚 Recursos](#-recursos)
 
 ---
 
@@ -52,15 +53,24 @@ Simula el problema clásico:
 
 ```
 philosophers/
-├── philo/                  # Programa principal (MUST be race-free)
-│   ├── Makefile            # all, clean, fclean, re
-│   ├── philo.h             # Prototipos + struct s_philo / s_data
-│   ├── philo.c             # Creación de threads y rutina
-│   ├── utils.c             # Timestamps, impresión, parsing
-│   ├── actions.c           # comer / dormir / pensar
-│   └── ...
-└── philo_bonus/            # (opcional) versión con procesos y semáforos
+└── philo/                  # Programa principal (threads + mutexes, sin bonus con procesos)
+    ├── Makefile            # all, clean, fclean, re
+    ├── main.c              # parseo de argumentos y arranque
+    ├── philosophers.h      # Prototipos + structs del estado compartido
+    ├── str_error.h         # Mensajes de error centralizados
+    └── src/
+        ├── ft_philosophers.c       # Orquesta spawn + monitor + destroy
+        ├── philosophers/           # rutina, monitor, comer, tenedores, print
+        ├── forks/                  # ft_take_forks / ft_put_forks
+        ├── mutex/                  # inicialización de mutexes
+        ├── thread/                 # creación de hilos
+        ├── time/                   # ft_now_ms, ft_ms_sleep (reloj monótono)
+        ├── data/                   # construcción y limpieza del estado
+        ├── print/                  # salida con colores (ft_putcolor) y errores
+        └── utils/                  # ft_atoi / ft_strlen / ft_isdigit propios
 ```
+
+> 🧵 No existe `philo_bonus/` en este repo: la entrega es la versión con threads de `philo/`; la estructura por subsistemas refleja cómo se repartió el trabajo (forks, mutexes, monitor de muerte…).
 
 ## 🛠️ Compilación
 
@@ -71,6 +81,8 @@ make fclean   # Limpia el proyecto
 ```
 
 Usa `cc -Wall -Wextra -Werror -pthread`.
+
+> 🛠️ En macOS el clang actual marcaba `ft_putcolor.c` con `-Wsometimes-uninitialized` (la variable del color podía usarse sin inicializar si el código no era 1–9) y la compilación fallaba con `-Werror`. Quedó inicializada a `RESET`, el valor por defecto correcto, sin cambiar el comportamiento para los colores 1–9.
 
 ## 🚀 Uso y ejemplos
 
@@ -103,6 +115,29 @@ Usa `cc -Wall -Wextra -Werror -pthread`.
 - ⏱️ Los timestamps y "death check" deben usar **monotonic clock** (`gettimeofday` si lo pide el subject).
 - 🔒 Una solución sin data races deja al `2 60 60 60` sin muerte prematura.
 - 🧹 Terminar sin leaks y sin hilos colgados al detectar la muerte.
+
+## 📸 Ejecución real
+
+Simulación acotada y reproducible: 5 filósofos que terminan en cuanto cada uno ha comido 3 veces (sin usar el argumento opcional, la simulación no termina hasta que uno muere). Salida con colores ANSI de `ft_putcolor` (aquí sin códigos de escape).
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de la simulación de filósofos acotada a 3 comidas"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd philo && make
+./philo 5 800 200 200 3
+```
+
+**Qué mirar en la captura:**
+
+- Cada línea es `timestamp_ms id acción`: `has taken a fork` → `is eating` → `is sleeping` → `is thinking`.
+- Los timestamps de `is eating` avanzan de ~200 en ~200 ms: respetan `time_to_eat`/`time_to_sleep` (200 ms) sin adelantar comidas.
+- Ningún filósofo supera los 800 ms sin comer y la simulación **termina sola** al completar las 3 comidas de todos.
+
+> 💡 Prueba también `./philo 1 800 200 200` (un filósofo siempre muere: necesita 2 tenedores y solo hay 1) y `./philo 4 410 200 200 10` (sin muertes).
+
+---
 
 ## ✅ Nota
 

@@ -66,7 +66,7 @@ $(NAME): $(MY_OBJECTS)
 	$(AR) $(NAME) $(MY_OBJECTS)
 	chmod 755 $(NAME)
 
-bonus: $(BONUS_OBJECTS)
+bonus: $(NAME) $(BONUS_OBJECTS)
 	$(AR) $(NAME) $(MY_OBJECTS) $(BONUS_OBJECTS)
 	chmod 755 $(NAME)
 

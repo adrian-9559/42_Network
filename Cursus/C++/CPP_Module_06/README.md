@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -74,6 +75,32 @@ cd ../ex02 && make && ./Identify
 ./Identify
 # A es Base A | B es Base B | C es Base C
 ```
+
+## 📸 Ejecución real
+
+Conversión de escalares en tiempo de compilación, serialización de punteros con `reinterpret_cast` y reconocimiento de tipos en tiempo de ejecución con `dynamic_cast`.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal con los ejercicios del módulo"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00 && make && ./Conversion "42.0f"
+./Conversion "nan" && ./Conversion "a"
+cd ../ex01 && make && ./Serializer
+cd ../ex02 && make && ./Identify
+```
+
+**Qué mirar en la captura:**
+
+- `42.0f` se imprime como char `' * '`, int `42`, float `42.0f` y double `42.0`; con `a`, el int es su código ASCII (97).
+- Con `nan`, char e int salen `impossible` y float/double conservan `nanf`/`nan` (para `inf`, `+inf` y `-inf` pasa lo mismo con su signo).
+- **Serializer:** `deserialize(serialize(p)) == p` — se imprime `OK: pointers match`.
+- **Identify:** `identify(Base*)` e `identify(Base&)` resuelven el tipo real (`A`, `B` o `C`) sin `typeid`, solo con `dynamic_cast`.
+
+> ⚠️ En `identify(Base&)`, `dynamic_cast` **no** devuelve `NULL`: lanza `std::bad_cast`, que hay que capturar.
+
+---
 
 ## 🧪 Verificación
 

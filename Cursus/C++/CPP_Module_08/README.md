@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -72,6 +73,30 @@ cd ../ex02 && make && ./mutantstack
 ./mutantstack
 # 5 17 3 → iterador copia el contenido igual que std::stack
 ```
+
+## 📸 Ejecución real
+
+Por fin STL: búsqueda en cualquier contenedor, distancias extremas en `Span` y un stack con iteradores.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal con los ejercicios del módulo"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00 && make && ./easyfind
+cd ../ex01 && make && ./span
+cd ../ex02 && make && ./mutantstack
+```
+
+**Qué mirar en la captura:**
+
+- **ex00:** `easyfind` encuentra el valor en `vector` y en `list` y lanza excepción si no está (la captura lo muestra capturado).
+- **ex01:** `Span` calcula la distancia mínima y máxima entre cualquier pareja de números guardados, con excepción si no hay suficientes.
+- **ex02:** `MutantStack` se recorre con iteradores `begin()`/`end()` igual que un `std::list`, aunque internamente es un `std::stack`.
+
+> 📦 `easyfind` no toca `operator[]`: solo usa iteradores, por eso funciona con contenedores sin acceso por índice como `std::list`.
+
+---
 
 ## 🧪 Verificación
 

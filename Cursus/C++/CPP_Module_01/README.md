@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -90,6 +91,31 @@ cd ../ex06 && make && ./harlFilter
 # Harl Filter (ex06) — pide nivel y muestra las quejas
 ./harlFilter WARNING
 ```
+
+## 📸 Ejecución real
+
+Los 7 ejercicios compilados y ejecutados en orden. `replace` se ejecuta sobre un fichero temporal creado en `/tmp` y genera su salida en el clásico fichero `.replace`.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal con los ejercicios del módulo"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00 && make && ./zombie
+cd ../ex04 && make && ./replace /tmp/fichero.txt wanted COSA && cat /tmp/fichero.txt.replace
+cd ../ex06 && make && ./harlFilter WARNING
+```
+
+**Qué mirar en la captura:**
+
+- **ex00/ex01:** los constructores/destructores de `Zombie` y la horda se imprimen en orden (primero se crean, al salir se destruyen todos).
+- **ex02:** la variable, su puntero y su referencia muestran el mismo valor y direcciones coherentes (`&` frente a `*`).
+- **ex04:** sustituye **todas** las apariciones de `wanted` en el fichero sin usar `std::string::replace`.
+- **ex05/ex06:** Harl escupe sus 4 mensajes por nivel; el filtro `WARNING` omite `DEBUG` e `INFO` y muestra desde `WARNING` hacia abajo.
+
+> 🧹 Toda la memoria de `new`/`new[]` tiene su `delete`/`delete[]`: es lo primero que mira el corrector con valgrind/ASan.
+
+---
 
 ## 🧪 Verificación
 

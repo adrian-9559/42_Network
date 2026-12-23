@@ -36,7 +36,7 @@ int			ft_count_digits(char *arr);
 t_dict		*ft_read_document(char *loc_dict, t_dict *arr_dict);
 
 // ft_putchar.c
-void		ft_put_error(char *arr);
+void		ft_put_error(const char *arr);
 void		ft_recor_string(char *arr);
 
 #endif

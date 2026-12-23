@@ -134,6 +134,23 @@ Para obtener más información sobre la red global de academias 42 y explorar su
 
 ---
 
+## 📸 Ejecución real de los proyectos
+
+Cada proyecto incluye en su README una captura obtenida **ejecutando el programa de verdad** (terminal, o ventana en el caso del juego). Estas son cuatro muestras representativas:
+
+<table>
+  <tr>
+    <td align="center"><a href="./Cursus/C/so_long/README.md"><img src="./Cursus/C/so_long/assets/ejecucion.png" alt="Ventana del juego so_long en macOS" width="420"></a><br><b>so_long</b> — ventana real del juego (MiniLibX)</td>
+    <td align="center"><a href="./Cursus/C/minishell/README.md"><img src="./Cursus/C/minishell/assets/ejecucion.png" alt="Sesión real de minishell" width="420"></a><br><b>minishell</b> — sesión con pipes y variables</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="./Cursus/C/philosophers/README.md"><img src="./Cursus/C/philosophers/assets/ejecucion.png" alt="Simulación de filósofos" width="320"></a><br><b>philosophers</b> — threads y mutexes en acción</td>
+    <td align="center"><a href="./Cursus/Sistemas/Inception/README.md"><img src="./Cursus/Sistemas/Inception/assets/ejecucion.png" alt="Inception: docker ps y HTTPS" width="420"></a><br><b>Inception</b> — Docker Compose sirviendo WordPress por HTTPS</td>
+  </tr>
+</table>
+
+---
+
 ## 🚀 Cómo Clonar y Explorar este Repositorio
 
 Si deseas explorar este repositorio y experimentar con los proyectos incluidos, sigue estos pasos para obtener una copia local y comenzar a trabajar con ella:

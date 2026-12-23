@@ -31,7 +31,7 @@ void	ft_recor_string(char *arr)
 	write(1, "\n", 1);
 }
 
-void	ft_put_error(char *arr)
+void	ft_put_error(const char *arr)
 {
 	int	i;
 

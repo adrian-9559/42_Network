@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Ejercicios](#-ejercicios)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Ejercicios](#-ejercicios)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso y ejemplos](#-uso-y-ejemplos)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -77,6 +78,29 @@ cd ../ex03 && make && ./DiamondTrap
 ./DiamondTrap pitufo
 # DiamondTrap pitufo, ¿quién soy? Soy pitufo
 ```
+
+## 📸 Ejecución real
+
+La jerarquía ClapTrap completa ejecutada: cada `ex` construye su clase (y sus bases) mostrando el orden de construcción/destrucción.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura de terminal con los ejercicios del módulo"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00 && make && ./ClapTrap
+cd ../ex03 && make && ./DiamondTrap pitufo
+```
+
+**Qué mirar en la captura:**
+
+- **ex00:** `ClapTrap` ataca, recibe daño (bajan los HP), se repara y no puede repararse sin energía.
+- **ex01/ex02:** `ScavTrap` y `FragTrap` heredan el comportamiento y añaden `guardGate()` y `highFivesGuys()`.
+- **ex03:** `DiamondTrap pitufo` existe como diamante (Scav+Frag) pero conserva su propio nombre: `whoAmI()` responde quién es (y quién es su padre ClapTrap).
+
+> 💎 La herencia virtual hace que el diamante tenga **una sola** subclase `ClapTrap` compartida, no dos.
+
+---
 
 ## 🧪 Verificación
 

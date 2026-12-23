@@ -9,13 +9,14 @@
 ## 🧭 Índice
 
 1. [🌟 Introducción](#-introducción)
-2. [🎯 Objetivos](#-objetivos)
-3. [📄 Enunciado](#-enunciado)
-4. [🏗️ Estructura](#️-estructura)
-5. [🛠️ Compilación](#️-compilación)
-6. [🚀 Uso](#-uso)
-7. [🧪 Verificación](#-verificación)
-8. [📚 Recursos](#-recursos)
+2. [📸 Ejecución real](#-ejecución-real)
+3. [🎯 Objetivos](#-objetivos)
+4. [📄 Enunciado](#-enunciado)
+5. [🏗️ Estructura](#️-estructura)
+6. [🛠️ Compilación](#️-compilación)
+7. [🚀 Uso](#-uso)
+8. [🧪 Verificación](#-verificación)
+9. [📚 Recursos](#-recursos)
 
 ---
 
@@ -69,6 +70,30 @@ make            # o: cc -Wall -Wextra -Werror -o skyline *.c
 # 3 4 1 2
 # 4 1 2 3
 ```
+
+## 📸 Ejecución real
+
+El solver de backtracking resuelve la cuadrícula 4×4 del enunciado y, con una entrada incompleta, imprime `Error` sin colgarse.
+
+<p align="center"><img src="./assets/ejecucion.png" alt="Captura del solucionador skyline con el ejemplo 4x4"></p>
+
+**Cómo reproducirla:**
+
+```bash
+cd ex00
+cc -Wall -Wextra -Werror -o skyline *.c
+./skyline "4 3 2 1 1 2 2 2 4 3 2 1 1 2 2 2"
+./skyline "4 3 2 1"; echo "exit:$?"
+```
+
+**Qué mirar en la captura:**
+
+- La solución respeta las 16 vistas: cada fila y columna es una permutación de 1–4 y el número de edificios visibles desde cada lado coincide.
+- Con menos números de los necesarios responde `Error` y termina (sin bucle infinito).
+
+> 💡 La entrada es **un único argumento** con los `4·n` números separados por espacios; varios argumentos seguidos también cuentan como error.
+
+---
 
 ## 🧪 Verificación
 
