@@ -112,13 +112,13 @@ El progreso en el Cursus se mide mediante niveles y anillos. 💡 Cada anillo re
 | [CPP_Module_08](./C++/CPP_Module_08/README.md) | Contenedores STL e iteradores (easyfind, Span, MutantStack). | Aprobado |
 | [CPP_Module_09](./C++/CPP_Module_09/README.md) | Eficiencia con la STL — BitcoinExchange, RPN, PmergeMe. | Aprobado |
 | [Inception](./Sistemas/Inception/README.md) 🐳 | Infraestructura Docker Compose (NGINX + WordPress + MariaDB) sirviendo por HTTPS con certificados. | Aprobado |
-| [ft_irc](https://github.com/adrigar25/ft_irc) 💬 | Servidor IRC desde cero en C++98: E/S no bloqueante con un único `poll()`, autenticación PASS/NICK/USER, canales con operadores y modos (`+i`, `+t`, `+k`, `+o`, `+l`, `+b`), comandos JOIN/PART/LIST/INVITE/KICK/MODE/TOPIC/PRIVMSG/PING/QUIT y carpeta `bonus/`. Compatible con HexChat, irssi y WeeChat. En equipo con Adrián García (`agarcia`/`adrigar25`) y `simgarci`, en su repo compartido. | — |
+| [ft_irc](https://github.com/adrigar25/ft_irc) 💬 | Servidor IRC desde cero en C++98: E/S no bloqueante con un único `poll()`, autenticación PASS/NICK/USER, canales con operadores y modos (`+i`, `+t`, `+k`, `+o`, `+l`, `+b`), comandos JOIN/PART/LIST/INVITE/KICK/MODE/TOPIC/PRIVMSG/PING/QUIT y carpeta `bonus/`. Compatible con HexChat, irssi y WeeChat. En equipo con Adrián García (`agarcia`/`adrigar25`) y `simgarci`, en su repo compartido. | Aprobado |
 
 ### Séptimo anillo 🌕 — Nivel 6 · Proyecto final en equipo
 
 | Proyecto | Descripción | Nota |
 |---|---|---|
-| [ft_transcendance](https://github.com/adrian-9559/Transcendence) 🌕 | **Lunar Lander**: web app completa en equipo — juego Unity WebGL con modos ENDLESS y RACE multijugador en tiempo real (WebSockets, árbitro en el servidor), cuentas, chat, amigos, logros, leaderboard e historial de partidas. Next.js 16 + Express 5 + PostgreSQL/Supabase, con Docker Compose. Equipo: `adiescr`, `idiaz-ca`, `agarcia`, `simgarci` (21 pts de módulos). El código vive en su propio repo (front/back como submódulos privados). | — |
+| [ft_transcendance](https://github.com/adrian-9559/Transcendence) 🌕 | **Lunar Lander**: web app completa en equipo — juego Unity WebGL con modos ENDLESS y RACE multijugador en tiempo real (WebSockets, árbitro en el servidor), cuentas, chat, amigos, logros, leaderboard e historial de partidas. Next.js 16 + Express 5 + PostgreSQL/Supabase, con Docker Compose. Equipo: `adiescr`, `idiaz-ca`, `agarcia`, `simgarci` (21 pts de módulos). El código vive en su propio repo (front/back como submódulos privados). | Aprobado |
 
 ---
 
