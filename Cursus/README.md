@@ -58,51 +58,60 @@ El progreso en el Cursus se mide mediante niveles y anillos. 💡 Cada anillo re
 
 ## Anillos 🔵🔴🟢
 
-### Primer anillo 🟢
+> Numeración de este repo (1.º = nivel 0 en la intra, 2.º = nivel 1, …), la misma que llevan los badges de cada proyecto.
+
+### Primer anillo 🟢 — Nivel 0
 
 | Proyecto       | Descripción                                                                                     | Nota |
 |----------------|-------------------------------------------------------------------------------------------------|------|
-| [Libft](./C/Libft/README.md) 📘 | Aprende a crear una biblioteca personalizada en C, implementando funciones estándar y gestionando memoria de manera eficiente. 🛠️✨ | 100  |
+| [Libft](./C/Libft/README.md) 📘 | Aprende a crear una biblioteca personalizada en C, implementando funciones estándar y gestionando memoria de manera eficiente. 🛠️✨ | 100/100  |
 
-### Segundo anillo 🔵
+### Segundo anillo 🔵 — Nivel 1
 
 | Proyecto           | Descripción                                                                                     | Nota |
 |--------------------|-------------------------------------------------------------------------------------------------|------|
-| [Printf](./C/printf/README.md) 🖨️ | Desarrolla tu propia versión de la función `printf`, profundizando en el manejo de cadenas, formatos y argumentos variables. 💡📜 | 110  |
-| [Get_Next_Line](./C/get_next_line/README.md) 📜 | Implementa una función para leer líneas de un archivo, optimizando el uso de memoria y trabajando con buffers. 🧵📂 | 125  |
-| [Born2beroot](./Sistemas/Born2beroot/README.md) 🛡️ | Sumérgete en la administración de sistemas, configurando una máquina virtual segura y aprendiendo sobre permisos, usuarios y servicios. 🔐💻 | 100  |
+| [Printf](./C/printf/README.md) 🖨️ | Desarrolla tu propia versión de la función `printf`, profundizando en el manejo de cadenas, formatos y argumentos variables. 💡📜 | 110/125  |
+| [Get_Next_Line](./C/get_next_line/README.md) 📜 | Implementa una función para leer líneas de un archivo, optimizando el uso de memoria y trabajando con buffers. 🧵📂 | 125/125  |
+| [Born2beroot](./Sistemas/Born2beroot/README.md) 🛡️ | Sumérgete en la administración de sistemas, configurando una máquina virtual segura y aprendiendo sobre permisos, usuarios y servicios. 🔐💻 | 100/125  |
 
 ---
 
-### Tercer anillo 🔴
+### Tercer anillo 🔴 — Nivel 2
 
 | Proyecto           | Descripción                                                                                     | Nota |
 |--------------------|-------------------------------------------------------------------------------------------------|------|
-| [Pipex](./C/pipex/README.md) 🔗 | Crea una herramienta que simula el funcionamiento de tuberías en Unix, permitiendo la comunicación entre procesos y el encadenamiento de comandos. 🛠️🔄 | 100  |
-| [Push_swap](./C/push_swap/README.md) 🔄 | Desarrolla un programa que ordena una pila de números utilizando un conjunto limitado de operaciones, optimizando la eficiencia y el número de movimientos. 📊🛠️ | 98  |
-| [So_long](./C/so_long/README.md) 🎮 | Desarrolla un pequeño juego en 2D utilizando gráficos simples, gestionando mapas, movimientos y eventos para mejorar tus habilidades en programación y lógica. 🕹️🗺️ | 100  |
+| [Pipex](./C/pipex/README.md) 🔗 | Crea una herramienta que simula el funcionamiento de tuberías en Unix, permitiendo la comunicación entre procesos y el encadenamiento de comandos. 🛠️🔄 | 100/100  |
+| [Push_swap](./C/push_swap/README.md) 🔄 | Desarrolla un programa que ordena una pila de números utilizando un conjunto limitado de operaciones, optimizando la eficiencia y el número de movimientos. 📊🛠️ | 98/125  |
+| [So_long](./C/so_long/README.md) 🎮 | Desarrolla un pequeño juego en 2D utilizando gráficos simples, gestionando mapas, movimientos y eventos para mejorar tus habilidades en programación y lógica. 🕹️🗺️ | 100/100  |
 
-### Cuarto anillo 🟣
-
-| Proyecto | Descripción | Nota |
-|---|---|---|
-| [Minishell](./C/minishell/README.md) 🐚 | Shell básica con pipes, redirecciones, builtins y señales. | 100 |
-| [Philosophers](./C/philosophers/README.md) 🧠 | Problema de los filósofos comensales con threads y mutexes. | 100 |
-
-### Quinto anillo 🔷 — C++ Modules
+### Cuarto anillo 🟣 — Nivel 3
 
 | Proyecto | Descripción | Nota |
 |---|---|---|
-| [CPP_Module_00](./C++/CPP_Module_00/README.md) | C++ basics — namespaces, classes, member functions, stdio streams. | — |
-| [CPP_Module_01](./C++/CPP_Module_01/README.md) | Dynamic memory, references, pointers, file manipulation. | — |
-| [CPP_Module_02](./C++/CPP_Module_02/README.md) | Ad-hoc polymorphism, operator overloading, Orthodox Canonical Form. | — |
-| [CPP_Module_03](./C++/CPP_Module_03/README.md) | Inheritance, constructor/destructor chaining (ClapTrap hierarchy). | — |
-| [CPP_Module_04](./C++/CPP_Module_04/README.md) | Subtype polymorphism, virtual methods, deep copy, abstract classes. | — |
-| [CPP_Module_05](./C++/CPP_Module_05/README.md) | Exception handling, Bureaucrat/Form/Intern hierarchy. | — |
-| [CPP_Module_06](./C++/CPP_Module_06/README.md) | C++ casts — static_cast, reinterpret_cast, dynamic_cast. | — |
-| [CPP_Module_07](./C++/CPP_Module_07/README.md) | Function and class templates (swap, iter, Array). | — |
-| [CPP_Module_08](./C++/CPP_Module_08/README.md) | STL containers and iterators (easyfind, Span, MutantStack). | — |
-| [CPP_Module_09](./C++/CPP_Module_09/README.md) | STL algorithm efficiency — BitcoinExchange, RPN, PmergeMe. | — |
+| [Minishell](./C/minishell/README.md) 🐚 | Shell básica con pipes, redirecciones, builtins y señales. | 100/100 |
+| [Philosophers](./C/philosophers/README.md) 🧠 | Problema de los filósofos comensales con threads y mutexes. | 100/100 |
+
+### Quinto anillo 🟠 — Nivel 4 · C++ Modules pt. 1 + Redes
+
+| Proyecto | Descripción | Nota |
+|---|---|---|
+| [CPP_Module_00](./C++/CPP_Module_00/README.md) | Fundamentos de C++ — namespaces, clases, funciones miembro, streams. | Aprobado |
+| [CPP_Module_01](./C++/CPP_Module_01/README.md) | Memoria dinámica, referencias, punteros y ficheros. | Aprobado |
+| [CPP_Module_02](./C++/CPP_Module_02/README.md) | Polimorfismo ad-hoc, sobrecarga de operadores, Forma Canónica Ortodoxa. | Aprobado |
+| [CPP_Module_03](./C++/CPP_Module_03/README.md) | Herencia y encadenamiento de constructores/destructores (jerarquía ClapTrap). | Aprobado |
+| [CPP_Module_04](./C++/CPP_Module_04/README.md) | Polimorfismo por subtipo, métodos virtuales, copia profunda, clases abstractas. | Aprobado |
+| [NetPractice](./Redes/NetPractice/README.md) 🌐 | 10 niveles de configuración de redes en el simulador web: addressing TCP/IP, máscaras de subred, routing y switches. | Aprobado |
+
+### Sexto anillo 🔶 — Nivel 5 · C++ Modules pt. 2 + Sistemas
+
+| Proyecto | Descripción | Nota |
+|---|---|---|
+| [CPP_Module_05](./C++/CPP_Module_05/README.md) | Excepciones (try/catch) y jerarquía Bureaucrat/Form/Intern. | Aprobado |
+| [CPP_Module_06](./C++/CPP_Module_06/README.md) | Casts en C++ — `static_cast`, `reinterpret_cast`, `dynamic_cast`. | Aprobado |
+| [CPP_Module_07](./C++/CPP_Module_07/README.md) | Templates de funciones y clases (swap, iter, Array). | Aprobado |
+| [CPP_Module_08](./C++/CPP_Module_08/README.md) | Contenedores STL e iteradores (easyfind, Span, MutantStack). | Aprobado |
+| [CPP_Module_09](./C++/CPP_Module_09/README.md) | Eficiencia con la STL — BitcoinExchange, RPN, PmergeMe. | Aprobado |
+| [Inception](./Sistemas/Inception/README.md) 🐳 | Infraestructura Docker Compose (NGINX + WordPress + MariaDB) sirviendo por HTTPS con certificados. | Aprobado |
 
 ---
 
