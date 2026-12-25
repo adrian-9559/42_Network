@@ -17,13 +17,34 @@ Este repositorio no solo es un reflejo de mi evolución como programador, sino t
 
 El repositorio está organizado de manera lógica para facilitar la navegación y el acceso a los diferentes proyectos. A continuación, se detalla la estructura principal:
 
-- **[`Piscine`](./Piscine/README.md)**: 🌊 Proyectos realizados durante la prueba de acceso conocida como "Piscina". Aquí se incluyen ejercicios básicos de programación, algoritmos y estructuras de datos que sentaron las bases de mi aprendizaje.
-- **[`Cursus`](./Cursus/README.md)**: 📘 Proyectos del programa principal de 42 Madrid. Estos proyectos abarcan una amplia gama de temas avanzados en programación, incluyendo:
-  - **[`C`](./Cursus/C/README.md):** Proyectos desarrollados en lenguaje C, que incluyen conceptos fundamentales como punteros, memoria dinámica, estructuras de datos y algoritmos.
-    - **[`C++`](./Cursus/C++/README.md):** Módulos de C++ centrados en programación orientada a objetos, templates y la STL.
-  - **[`Sistemas`](./Cursus/Sistemas/README.md):** Proyectos enfocados en sistemas operativos, redes y servicios, diseñados para desarrollar habilidades en administración de sistemas y programación a bajo nivel.
+```
+42_Network/
+├── 📁 Piscine/                  # Prueba de acceso ("La Piscina")
+│   ├── README.md                # Descripción y orden de los 15 ejercicios
+│   └── Ejercicios/              # Shell_00-01 · C_00-08 · Rush_00-02 · BSQ
+├── 📁 Cursus/                   # Programa principal de 42 Madrid
+│   ├── README.md                # Índice de proyectos por anillo (niveles 0-6)
+│   ├── CV_Adrian.md             # Currículum
+│   ├── 📁 C/                    # 8 proyectos en C
+│   │   └── Libft · printf · get_next_line · pipex · push_swap · so_long · minishell · philosophers
+│   ├── 📁 C++/                  # CPP_Module_00 – CPP_Module_09
+│   ├── 📁 Sistemas/             # Born2beroot · Inception
+│   └── 📁 Redes/                # NetPractice
+├── 📁 Imagenes/                 # Logos usados en la documentación
+├── 📄 README.md                 # Este archivo
+└── 📄 SECURITY.md               # Política de seguridad del repositorio
+```
 
-Cada directorio contiene su propia documentación detallada para facilitar la comprensión y el uso de los proyectos.
+- **[`Piscine`](./Piscine/README.md)**: 🌊 Proyectos realizados durante la prueba de acceso conocida como "Piscina". Aquí se incluyen 15 ejercicios de shell, C y algoritmos (`Shell_00-01`, `C_00-08`, `Rush_00-02` y `BSQ`) que sentaron las bases de mi aprendizaje.
+- **[`Cursus`](./Cursus/README.md)**: 📘 Proyectos del programa principal de 42 Madrid, organizados por anillos (niveles 0 a 6). Estos proyectos abarcan una amplia gama de temas avanzados en programación, incluyendo:
+  - **[`C`](./Cursus/C/README.md):** 8 proyectos desarrollados en lenguaje C (`Libft`, `printf`, `get_next_line`, `pipex`, `push_swap`, `so_long`, `minishell` y `philosophers`), que incluyen conceptos fundamentales como punteros, memoria dinámica, estructuras de datos y algoritmos.
+  - **[`C++`](./Cursus/C++/README.md):** 10 módulos de C++ (`CPP_Module_00` – `CPP_Module_09`) centrados en programación orientada a objetos, polimorfismo, templates y la STL.
+  - **[`Sistemas`](./Cursus/Sistemas/README.md):** Proyectos enfocados en sistemas operativos, contenedores y servicios (`Born2beroot` e `Inception`), diseñados para desarrollar habilidades en administración de sistemas y programación a bajo nivel.
+  - **[`Redes`](./Cursus/Redes/NetPractice/README.md):** `NetPractice`, con 10 niveles de configuración de redes en el simulador web: addressing TCP/IP, máscaras de subred, routing y switches.
+- **[`Imagenes`](./Imagenes)**: 🖼️ Logos utilizados en la documentación de este repositorio.
+- **[`SECURITY.md`](./SECURITY.md)**: 🛡️ Política de seguridad: procedimiento para reportar vulnerabilidades.
+
+Cada directorio de proyectos contiene su propia documentación detallada para facilitar la comprensión y el uso de los proyectos.
 
 ---
 
